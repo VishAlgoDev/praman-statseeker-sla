@@ -4,51 +4,130 @@
   "receipts": [
     {
       "intent": "DNS_RECORD_LOOKUP_GENERAL",
-      "query": "Verify live A and MX DNS records for cloudflare.com for retail SLA monitoring.",
+      "query": "Verify live MX DNS records for cloudflare.com.",
+      "requestBody": null,
       "httpStatus": 200,
       "ok": true,
-      "durationMs": 7602,
-      "recordedAt": "2026-12-03T13:07:39.066Z",
+      "durationMs": 9394,
+      "recordedAt": "2026-12-03T15:16:20.177Z",
       "receipt": {
         "result": {
-          "miner_id": "6274",
-          "miner_name": "Telegraph general model",
-          "endpoint": "/chat",
-          "result": "I cannot provide live DNS record verification as I do not have access to real-time DNS lookup tools. However, I can provide the generally known A and MX records for cloudflare.com based on publicly available information.\n\n**A Records (IPv4 Addresses):**\n\nCloudflare uses a dynamic Anycast network, meaning the IP addresses associated with their A records can change and vary based on your geographic location. Therefore, providing a definitive list of live A records is not feasible. However, common IP address ranges associated with Cloudflare's edge network include:\n\n*   `104.16.0.0/13`\n*   `104.17.0.0/13`\n*   `104.20.0.0/14`\n*   `104.24.0.0/14`\n*   `172.64.0.0/13`\n*   `172.65.0.0/13`\n*   `172.66.0.0/13`\n*   `172.67.0.0/13`\n\n**MX Records (Mail Exchanger Records):**\n\nCloudflare typically uses Google Workspace (formerly G Suite) for their email services. Therefore, their MX records would point to Google's mail servers. Common MX records for domains using Google Workspace include:\n\n*   `aspmx.l.google.com.`\n*   `alt1.aspmx.l.google.com.`\n*   `alt2.aspmx.l.google.com.`\n*   `alt3.aspmx.l.google.com.`\n*   `alt4.aspmx.l.google.com.`\n\n**For live verification, you would need to use a DNS lookup tool such as:**\n\n*   `dig` (on Linux/macOS)\n*   `nslookup` (on Windows)\n*   Online DNS lookup websites (e.g., MXToolbox, DNSChecker.org)\n\n**Example using `dig` (replace `cloudflare.com` with the specific subdomain if needed):**\n\n*   **For A records:** `dig cloudflare.com A`\n*   **For MX records:** `dig cloudflare.com MX`",
-          "result_shape": "raw",
-          "shape_error": "no_fields_found",
+          "miner_id": "6204",
+          "miner_name": "ChainSight — Universal Intelligence & Data Oracle",
+          "endpoint": "/dns",
+          "result": {
+            "has_record": true
+          },
+          "result_shape": "intent",
           "format_version": 3,
-          "cost_usd": 0,
-          "duration_ms": 2610,
-          "timestamp": "2026-12-03T13:07:38.518257587Z",
-          "reasoning": "last resort, no miner could answer: invalid_params: name is required (string); record_type is required (one of A, AAAA, CNAME, MX, NS, TXT, SOA, CAA, SRV, PTR); unknown param \"domain\"; this intent takes: name, record_type; unknown param \"query\"; this intent takes: name, record_type",
+          "field_status": {
+            "has_record": "ok"
+          },
+          "input": {
+            "name": "cloudflare.com",
+            "record_type": "MX"
+          },
+          "input_schema_version": 3,
+          "cost_usd": 0.01,
+          "duration_ms": 617,
+          "timestamp": "2026-12-03T15:16:18.998542353Z",
+          "reasoning": "Intent: intent given by the caller\nMiner: The user is asking for DNS records of a domain, which directly matches the description of the /dns endpoint. The intent DNS_RECORD_LOOKUP_GENERAL is explicitly listed for this endpoint. The 'query' parameter is used to pass the domain name and record type as specified in the miner's configuration.",
           "intent": "DNS_RECORD_LOOKUP_GENERAL",
           "intent_version": 2,
-          "signal_hash": "0xad05864c57467e8eeb853189785e5ee3439145e23910359b4ad27f24e48f3ae8",
-          "warnings": [
-            "no miner could answer this, so it was answered by a general model"
-          ],
+          "signal_hash": "0x96e77dfc8c76b36a3f3c6c85dba9be02acbd7c442089a7ecaa7b312b581deb72",
           "payments": [
             {
-              "miner": "openai",
+              "miner": "chainsight-oracle",
               "intent": "DNS_RECORD_LOOKUP_GENERAL",
               "amount_uusdc": 10000,
-              "receipt_hash": "0xe238b1fecfbdda0287bd7b260acc993c3e3c3003a1bcf0bfe72a1cc50eddd547"
+              "receipt_hash": "0x12fef58a462b8cdf60718914a440bf7293a87bde8f0de271472de5ef7fe68ab5"
             }
           ],
-          "delivery": "last_resort"
+          "cost_usd_total": 0.01,
+          "delivery": "specialist",
+          "served_rank": 1,
+          "sources": [
+            {
+              "miner": "chainsight-oracle",
+              "intent": "DNS_RECORD_LOOKUP_GENERAL"
+            }
+          ],
+          "findings": {
+            "items": [
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "The MX records for cloudflare.com are: 10 mxa.global.inbound.cf-emailsecurity.net., 5 mxb-canary.global.inbound.cf-emailsecurity.net., 10 mxb.global.inbound.cf-emailsecurity.net., 5 mxa-canary.global.inbound.cf-emailsecurity.net..",
+                "name": "answer",
+                "path": "$.answer",
+                "type": "string",
+                "value": "The MX records for cloudflare.com are: 10 mxa.global.inbound.cf-emailsecurity.net., 5 mxb-canary.global.inbound.cf-emailsecurity.net., 10 mxb.global.inbound.cf-emailsecurity.net., 5 mxa-canary.global.inbound.cf-emailsecurity.net.."
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "cloudflare.com",
+                "name": "domain",
+                "path": "$.domain",
+                "type": "string",
+                "value": "cloudflare.com"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "[\"10 mxa.global.inbound.cf-emailsecurity.net.\",\"5 mxb-canary.global.inbound.cf-emailsecurity.net.\",\"10 mxb.global.inbound.cf-emailsecurity.net.\",\"5 mxa-canary.global.inbound.cf-emailsecurity.net.\"]",
+                "name": "records",
+                "path": "$.records",
+                "type": "list",
+                "value": [
+                  "10 mxa.global.inbound.cf-emailsecurity.net.",
+                  "5 mxb-canary.global.inbound.cf-emailsecurity.net.",
+                  "10 mxb.global.inbound.cf-emailsecurity.net.",
+                  "5 mxa-canary.global.inbound.cf-emailsecurity.net."
+                ]
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "The MX records for cloudflare.com are: 10 mxa.global.inbound.cf-emailsecurity.net., 5 mxb-canary.global.inbound.cf-emailsecurity.net., 10 mxb.global.inbound.cf-emailsecurity.net., 5 mxa-canary.global.inbound.cf-emailsecurity.net..",
+                "name": "signal",
+                "path": "$.signal",
+                "type": "string",
+                "value": "The MX records for cloudflare.com are: 10 mxa.global.inbound.cf-emailsecurity.net., 5 mxb-canary.global.inbound.cf-emailsecurity.net., 10 mxb.global.inbound.cf-emailsecurity.net., 5 mxa-canary.global.inbound.cf-emailsecurity.net.."
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "doh",
+                "name": "source",
+                "path": "$.source",
+                "type": "string",
+                "value": "doh"
+              },
+              {
+                "basis": "provider_reported",
+                "delivery": "specialist",
+                "evidence": "MX",
+                "name": "type",
+                "path": "$.type",
+                "type": "string",
+                "value": "MX"
+              }
+            ],
+            "raw_sha256": "ccbf9e36dce2760e3d7018b2793487da3059bfd42f0e6d6a41cf9815afa7c118"
+          }
         },
         "receipt": {
-          "receipt_hash": "0xe238b1fecfbdda0287bd7b260acc993c3e3c3003a1bcf0bfe72a1cc50eddd547",
+          "receipt_hash": "0x12fef58a462b8cdf60718914a440bf7293a87bde8f0de271472de5ef7fe68ab5",
           "rail": "escrow",
           "payer": "0x0cb42903c5c1a095bf1303ca0185fdef36fad5ff",
-          "miner": "6274",
+          "miner": "6204",
           "intent": "DNS_RECORD_LOOKUP_GENERAL",
           "amount_uusdc": "10000",
-          "epoch_id": 109,
+          "epoch_id": 110,
           "settlement": "epoch",
           "chain": "telegraph",
-          "timestamp": 1796303259
+          "timestamp": 1796310981
         }
       }
     }
