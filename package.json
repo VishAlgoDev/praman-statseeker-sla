@@ -1,0 +1,13 @@
+{
+  "name": "praman-statseeker-sla",
+  "version": "1.0.0",
+  "description": "StatSeeker Network Operations (#39-#44): Retail/Pharmacy Cold-Chain SLA, Multi-Signal RCA, 651B WASM Credit Audit & Live Telegraph Escrow Signals",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/statseeker.test.mjs",
+    "start": "node api/index.mjs"
+  },
+  "dependencies": {},
+  "license": "MIT",
+  "author": "VishAlgoDev"
+}
